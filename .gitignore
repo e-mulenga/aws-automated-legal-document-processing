@@ -1,0 +1,12 @@
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfplan
+.build/
+__pycache__/
+*.pyc
+# never commit real environment values
+environments/*/secrets.auto.tfvars
+*.auto.tfvars
+.env

@@ -1,0 +1,3 @@
+# Extraction Strategy
+
+Textract `StartDocumentAnalysis` with features from `var.textract_features` (default TABLES, FORMS, SIGNATURES). Results are written by Textract to the staging bucket, parsed by `extraction_postprocess` into `{pages, fields, tables, avg_confidence, low_confidence_ratio}`, stored in the processed bucket (never in logs), and staging objects are deleted. Documents below `extraction_confidence_threshold` (default 0.85, compared to average line confidence) go to review. Encrypted PDFs are rejected earlier. Extracted values must be validated by business rules and reviewers; extraction does not replace legal review.

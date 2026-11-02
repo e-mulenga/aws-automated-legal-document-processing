@@ -1,0 +1,55 @@
+{
+  "rules_version": "1.0.0",
+  "note": "Heuristic keyword rules for a portfolio demonstration. Scores are rule-match strengths, NOT measured accuracy. Extraction/classification does not replace legal review.",
+  "privilege_markers": ["attorney-client privileged", "privileged and confidential", "attorney work product"],
+  "types": {
+    "ENGAGEMENT_LETTER": {
+      "patterns": [["engagement letter", 3], ["scope of (services|representation)", 2], ["legal fees|hourly rate|retainer", 2], ["conflict of interest", 1]],
+      "required_weight": 5,
+      "required_fields": ["effective_date"],
+      "fields": {"effective_date": "(?:dated|effective(?: date)?)[:\\s]+([A-Za-z0-9 ,/-]{6,30})"}
+    },
+    "NDA": {
+      "patterns": [["non-disclosure agreement|confidentiality agreement", 3], ["confidential information", 2], ["disclosing party", 2], ["receiving party", 2]],
+      "required_weight": 5,
+      "required_fields": ["effective_date"],
+      "fields": {"effective_date": "(?:effective date|dated)[:\\s]+([A-Za-z0-9 ,/-]{6,30})"}
+    },
+    "CONTRACT": {
+      "patterns": [["agreement", 1], ["terms and conditions", 1], ["governing law", 2], ["termination", 1], ["indemnif", 2], ["entire agreement", 2], ["witness whereof", 2]],
+      "required_weight": 5,
+      "required_fields": ["effective_date"],
+      "fields": {"effective_date": "(?:effective date|dated|made on)[:\\s]+([A-Za-z0-9 ,/-]{6,30})"}
+    },
+    "COURT_FILING": {
+      "patterns": [["in the (high|magistrate|supreme|district) court", 3], ["case no\\.?|case number", 2], ["plaintiff|applicant", 1], ["defendant|respondent", 1], ["notice of motion|particulars of claim|summons", 3]],
+      "required_weight": 5,
+      "required_fields": ["case_number"],
+      "fields": {"case_number": "case\\s*(?:no\\.?|number)[:\\s]+([A-Z0-9/-]{4,20})"}
+    },
+    "AFFIDAVIT": {
+      "patterns": [["affidavit", 3], ["do hereby (swear|affirm|declare)", 3], ["commissioner of oaths|notary public", 2], ["deponent", 2]],
+      "required_weight": 5,
+      "required_fields": [],
+      "fields": {}
+    },
+    "POWER_OF_ATTORNEY": {
+      "patterns": [["power of attorney", 4], ["attorney-in-fact|agent", 1], ["hereby (appoint|authori[sz]e)", 2]],
+      "required_weight": 5,
+      "required_fields": ["effective_date"],
+      "fields": {"effective_date": "(?:dated|effective)[:\\s]+([A-Za-z0-9 ,/-]{6,30})"}
+    },
+    "CORRESPONDENCE": {
+      "patterns": [["dear (sir|madam|mr|ms|mrs)", 2], ["yours (faithfully|sincerely)", 2], ["without prejudice", 2], ["our ref|your ref", 2]],
+      "required_weight": 4,
+      "required_fields": [],
+      "fields": {}
+    },
+    "INVOICE_OR_FEE_NOTE": {
+      "patterns": [["invoice", 3], ["fee note|statement of account", 3], ["amount due|total due", 2], ["vat", 1]],
+      "required_weight": 5,
+      "required_fields": [],
+      "fields": {"invoice_number": "invoice\\s*(?:no\\.?|number|#)[:\\s]+([A-Z0-9-]{3,20})"}
+    }
+  }
+}

@@ -1,0 +1,23 @@
+environment = "stage"
+owner       = "platform-team"
+cost_center = "portfolio"
+
+landing_zone_state_bucket = "REPLACE-ME-terraform-state-bucket"
+landing_zone_state_key    = "landing-zone/stage/terraform.tfstate" # assumption: stage LZ state key
+landing_zone_state_region = "us-east-1"
+
+# Stage requires Landing Zone Customer Managed Keys (plan-time precondition).
+textract_region                                 = "eu-west-1"
+data_residency_cross_region_processing_approved = true # synthetic data only
+
+enable_malware_scanning       = true
+enable_opensearch             = true
+opensearch_instance_count     = 2
+enable_replication            = false
+enable_object_lock            = false
+enable_central_access_logging = false
+enable_deletion_protection    = false
+enable_backup                 = true
+log_retention_days            = 30
+monthly_budget_usd            = 0
+notification_emails           = []

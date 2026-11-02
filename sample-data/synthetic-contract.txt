@@ -1,0 +1,7 @@
+MUTUAL NON-DISCLOSURE AGREEMENT
+Effective Date: 1 March 2025
+This Agreement is made between Example Holdings (Pty) Ltd (the Disclosing Party) and Sample Advisory CC (the Receiving Party).
+1. Confidential Information means any non-public information disclosed by the Disclosing Party.
+2. The Receiving Party shall not disclose Confidential Information to any third party.
+3. Governing law: the laws of the Republic of South Africa. Termination: 24 months from the Effective Date.
+(Fictional document for software testing only.)

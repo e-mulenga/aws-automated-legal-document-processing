@@ -1,0 +1,28 @@
+environment = "prod"
+owner       = "platform-team"
+cost_center = "portfolio"
+
+landing_zone_state_bucket = "REPLACE-ME-terraform-state-bucket"
+landing_zone_state_key    = "landing-zone/prod/terraform.tfstate" # assumption: prod LZ state key
+landing_zone_state_region = "us-east-1"
+
+# Cross-border processing stays DISABLED until legal/privacy sign-off.
+# With textract_region = eu-west-1 and approval=false the plan fails by design.
+# Set textract_region = "af-south-1" only after verifying Textract availability there.
+textract_region                                 = "eu-west-1"
+data_residency_cross_region_processing_approved = false
+
+enable_malware_scanning         = true
+enable_opensearch               = true
+enable_replication              = true
+enable_object_lock              = true
+object_lock_mode                = "GOVERNANCE"
+enable_central_access_logging   = false
+enable_deletion_protection      = true
+enable_backup                   = true
+enable_backup_cross_region_copy = true
+enable_xray                     = true
+enable_event_archive            = true
+log_retention_days              = 365
+monthly_budget_usd              = 0
+notification_emails             = []

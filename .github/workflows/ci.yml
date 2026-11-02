@@ -1,0 +1,35 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.10.5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install boto3
+      - run: python3 scripts/check-module-wiring.py
+      - run: python3 -m unittest discover -s lambda/tests -v
+      - run: terraform fmt -check -recursive
+      # Reads Landing Zone remote state at plan time only; validate needs no credentials.
+      - run: terraform init -backend=false -input=false && terraform validate
+      - name: Security scan (Trivy config)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: config
+          severity: HIGH,CRITICAL
+          exit-code: "0"   # report-only: review findings and document accepted risks
+      - name: Checkov
+        uses: bridgecrewio/checkov-action@v12
+        with:
+          framework: terraform
+          soft_fail: true

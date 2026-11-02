@@ -1,0 +1,4 @@
+FEE NOTE
+Invoice No: INV-0001
+Statement of account for fictional professional services. Total due: 1,000.00. VAT included.
+(Fictional document for software testing only.)

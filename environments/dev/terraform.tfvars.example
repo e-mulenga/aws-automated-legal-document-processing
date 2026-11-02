@@ -1,0 +1,24 @@
+environment = "dev"
+owner       = "platform-team" # placeholder: set to your team alias
+cost_center = "portfolio"
+
+# Landing Zone state (allowed here; never in child modules)
+landing_zone_state_bucket = "REPLACE-ME-terraform-state-bucket"
+landing_zone_state_key    = "landing-zone/dev/terraform.tfstate"
+landing_zone_state_region = "us-east-1"
+
+# Synthetic data only. Textract in eu-west-1 is cross-border processing:
+# keep approval true ONLY for synthetic data in a non-production account.
+textract_region                                 = "eu-west-1"
+data_residency_cross_region_processing_approved = true
+
+enable_malware_scanning       = true
+enable_opensearch             = false
+enable_replication            = false
+enable_object_lock            = false
+enable_central_access_logging = false # LZ access-log bucket is in us-east-1 (needs same-region target)
+enable_deletion_protection    = false
+enable_backup                 = true
+log_retention_days            = 14
+monthly_budget_usd            = 0
+notification_emails           = [] # set at apply time: -var='notification_emails=["ops@example.com"]'
